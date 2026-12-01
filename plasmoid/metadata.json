@@ -1,0 +1,23 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Moonlight"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Menampilkan suhu CPU, GPU, SSD NVMe, dan Wi-Fi secara real-time di Panel atau Desktop KDE Plasma",
+        "FormFactors": [
+            "desktop",
+            "horizontal",
+            "vertical"
+        ],
+        "Icon": "ksysguardd",
+        "Id": "id.moonlight.suhumonitor",
+        "License": "GPL-2.0+",
+        "Name": "Pemantau Suhu Hardware",
+        "Version": "1.0.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
