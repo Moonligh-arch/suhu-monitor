@@ -1,0 +1,9 @@
+[package]
+name = "suhu-core"
+version = "0.1.0"
+edition = "2021"
+description = "Core Linux hardware, thermal, memory & process telemetry library + CLI"
+
+[[bin]]
+name = "suhu-sensor"
+path = "src/bin/suhu_sensor.rs"

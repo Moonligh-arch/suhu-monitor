@@ -2144,7 +2144,7 @@ class ThemeStudioPage(QWidget):
 class SuhuMainWindow(QMainWindow):
     def __init__(self, start_minimized: bool = False) -> None:
         super().__init__()
-        self.setWindowTitle("Pemantau Sistem & Hardware")
+        self.setWindowTitle("Pemantau Suhu (Python)")
         self.resize(1160, 790)
         self._force_quit = False
         self._paused = False
@@ -2479,7 +2479,7 @@ def main() -> None:
     args = parser.parse_args()
 
     app = QApplication(sys.argv)
-    app.setApplicationName("Pemantau Sistem & Hardware")
+    app.setApplicationName("Pemantau Suhu (Python)")
     app.setQuitOnLastWindowClosed(False)
 
     if not args.smoke_test:

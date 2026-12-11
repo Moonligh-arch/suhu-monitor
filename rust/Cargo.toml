@@ -1,0 +1,8 @@
+[workspace]
+resolver = "2"
+members = ["suhu-core", "suhu-gui"]
+
+[profile.release]
+strip = true
+lto = true
+opt-level = 3

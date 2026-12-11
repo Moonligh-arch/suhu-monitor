@@ -1,6 +1,10 @@
-# Pemantau Sistem & Hardware Universal (PyQt6 + KDE Plasma 6)
+# Pemantau Suhu & Sistem Universal (Versi Python & Versi Rust)
 
 Aplikasi desktop *real-time* (beserta CLI dan widget panel KDE Plasma 6) untuk memantau beban CPU per-thread, utilitas & daya GPU, kesehatan baterai, memori, suhu hardware, dan seluruh proses aktif di Linux secara universal.
+
+Tersedia dalam **dua implementasi**:
+- **Versi Python (`suhu_app.py` + `sensor_reader.py`)** — GUI PyQt6 + System Tray + widget `plasmoid/` KDE Plasma 6.
+- **Versi Rust (`rust/`)** — Binary native hemat RAM (`suhu-core` / `suhu-sensor` CLI `~2.5 MB` RAM & `suhu-gui` desktop via `eframe`/`egui`), tanpa runtime Python.
 
 ## Fitur Utama (4 Halaman Slide Sidebar)
 
@@ -25,11 +29,13 @@ Aplikasi desktop *real-time* (beserta CLI dan widget panel KDE Plasma 6) untuk m
 ## Kebutuhan Sistem
 
 - Linux dengan `/proc` dan `/sys/class/hwmon`
-- Python 3 + `PyQt6` (untuk GUI desktop)
+- **Versi Python:** Python 3 + `PyQt6` (untuk GUI desktop)
+- **Versi Rust:** `cargo` / `rustc` (hanya saat compile; binary release berjalan mandiri tanpa runtime tambahan)
 - Opsional: `pciutils` (`lspci`) untuk deteksi nama GPU via PCI dan `nvidia-smi` untuk kartu grafis NVIDIA
 
 ## Cara Menjalankan
 
+### Versi Python (PyQt6)
 ```bash
 # Buka Aplikasi Desktop GUI
 ./suhu_app.py
@@ -48,3 +54,18 @@ Aplikasi desktop *real-time* (beserta CLI dan widget panel KDE Plasma 6) untuk m
 
 # Keluaran format JSON (dipakai juga oleh widget panel di folder plasmoid/)
 ./sensor_reader.py --json
+```
+
+### Versi Rust Native (`rust/`)
+```bash
+cd rust
+cargo build --release --workspace
+
+# Buka Aplikasi Desktop GUI (Pemantau Suhu Rust)
+./target/release/suhu-gui
+
+# CLI cepat (~2.5 MB peak RAM) & kompatibel JSON dengan sensor_reader.py
+./target/release/suhu-sensor
+./target/release/suhu-sensor --watch
+./target/release/suhu-sensor --json --processes
+```
